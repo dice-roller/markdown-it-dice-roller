@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="https://assets.dice-roller.dev/logos/logo.svg" alt="RPG Dice Roller" width="200"/>
+</p>
+
 # markdown-it-dice-roller
 
 A plugin for markdown-it to allow rolling of dice in Markdown documents
