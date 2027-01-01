@@ -126,6 +126,22 @@ describe('Markdown playground preview', () => {
     expect(preview.querySelector('output').textContent).toContain('1d1: [1] = 1');
   });
 
+  test('uses the current data for static rolls on each render', () => {
+    playground = createFixture();
+    const markdownInput = document.querySelector('#markdown-input');
+    const dataInput = document.querySelector('#data-input');
+    const preview = document.querySelector('#preview');
+    markdownInput.value = '::: roll 1d1 + $bonus :::';
+
+    dataInput.value = '{"bonus":3}';
+    playground.render();
+    expect(preview.textContent.trim()).toMatch(/ = 4$/);
+
+    dataInput.value = '{"bonus":0}';
+    playground.render();
+    expect(preview.textContent.trim()).toMatch(/ = 1$/);
+  });
+
   test('passes configured data through the generated binding to an interactive roll', async () => {
     playground = createFixture();
     const markdownInput = document.querySelector('#markdown-input');

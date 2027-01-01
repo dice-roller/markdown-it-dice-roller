@@ -37,7 +37,7 @@ export const createPlayground = ({
     try {
       const input = dataInput.value.trim();
       const data = input ? JSON.parse(input) : undefined;
-      const markdown = new MarkdownIt({ html: true }).use(Roll).use(Roller, { data });
+      const markdown = new MarkdownIt({ html: true }).use(Roll, { data }).use(Roller, { data });
       html = markdown.render(markdownInput.value);
 
       const template = document.createElement('template');
